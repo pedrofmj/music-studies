@@ -27,6 +27,8 @@ been identified and tested.
 | SMC-PAD Pocket | No | Optional wireless five-pin adapter only | USB-C or BLE MIDI | None |
 | SMC-Mixer | No | Optional wireless MIDI device only | USB-C or BLE MIDI | None |
 | FM-1 | Yes | 3.5 mm MIDI **IN** only | USB-C or BLE MIDI | 3.5 mm stereo headphone output and internal speaker |
+| SMK-37 Pro | Yes | 3.5 mm MIDI OUT; adapter wiring unverified | USB-C or BLE MIDI | 3.5 mm audio out; USB audio documented, Linux pending |
+| SMK-37 Elite | Yes | 3.5 mm MIDI OUT; adapter wiring unverified | USB-C or BLE MIDI | 3.5 mm audio out; USB audio documented, Linux pending |
 | TEYUN A8 | No | None documented | USB audio only, pending verification | MAIN OUT and headphone outputs, pending physical confirmation |
 | F998 Live Sound Card | No | None documented | Claimed USB/OTG audio, pending verification | Consumer monitoring and streaming outputs; not a PA main output |
 
@@ -188,3 +190,31 @@ preferred place to combine keyboard line outputs. Keep XPS-30 and FM-1 on the
 TEYUN A8. Feed any A8 mix into F998 only after confirming F998 accompaniment
 input labels, headroom, cable wiring, and feedback-free monitoring. Details are
 in [F998 capabilities](../audio-interfaces/f998/reference/capabilities.json).
+
+
+## 11. SMK-37 Pro / Elite In A Computer-Centered Rig
+
+Proposed topology based on model manuals, not a completed local test.
+
+```text
+SMK-37 Pro or Elite USB-C MIDI -> computer (ALSA/PipeWire)
+computer MIDI -> Carla / REAPER instrument or XPS-30 USB COMPUTER MIDI
+SMK analog audio output -> verified mixer/interface input
+XPS-30 OUTPUT -> separate mixer/interface input
+```
+
+Confirm physical model, firmware, channels and MIDI endpoints; USB audio
+capture/playback is documented but must be measured locally. Avoid parallel
+MIDI paths to the same sound source. BLE MIDI is separate from Bluetooth audio.
+
+## 12. SMK-37 Pro / Elite Directly Controls XPS-30
+
+```text
+SMK-37 Pro or Elite MIDI OUT -> verified 3.5 mm MIDI-to-DIN adapter -> XPS-30 MIDI IN
+XPS-30 OUTPUT -> mixer/interface/PA
+```
+
+Do not assume TRS Type A/B. Test note-on/off and sustain, identify the adapter
+and match MIDI channels; the SMK physical jack is MIDI OUT, not IN. For
+internal SMK sound use its separate audio output. A passive or powered USB hub
+does not turn the controller into a USB host. See [family reference](../midi-controllers/smk37-family.md).

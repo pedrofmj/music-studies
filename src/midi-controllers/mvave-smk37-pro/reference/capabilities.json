@@ -1,0 +1,607 @@
+{
+  "schema_version": 1,
+  "device": {
+    "id": "mvave-smk37-pro",
+    "manufacturer": "M-VAVE",
+    "model": "SMK-37 Pro",
+    "category": "37-key MIDI keyboard controller and FM synthesizer",
+    "repository_root": "src/midi-controllers/mvave-smk37-pro",
+    "fcc_id": "2ARCP-SMK37ELITE",
+    "identity_confidence": "Official model; red Pro owner-reported on 2026-12-27; physical label and PCB revision not independently observed",
+    "family": "SMK-37",
+    "identity_note": "Red SMK-37 Pro, owner-reported 2026-12-27; verify physical label before flashing. Color is not a firmware selection rule."
+  },
+  "manual_sources": [
+    {
+      "id": "pro-manual",
+      "authority": "manufacturer_manual_mirrored_by_distributor",
+      "url": "https://mvave.com.br/downloads/manuais-mvave/pdf/midi/004-smk-37-pro.pdf",
+      "limitations": "Web PDF consulted; revision shown 2026-04-30; local original/checksum/extraction not yet retained.",
+      "local_pdf": null,
+      "extracted_text": null,
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "pro-product",
+      "authority": "manufacturer_product_page",
+      "url": "https://www.m-vave.com/product?id=smk-37-pro",
+      "limitations": "Marketing summary omits FM details; model manual and official OPEN documentation take precedence.",
+      "local_pdf": null,
+      "extracted_text": null,
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "fcc-models",
+      "authority": "manufacturer_declaration_in_regulatory_filing",
+      "url": "https://fccid.io/2ARCP-SMK37ELITE/Letter/Model-Difference-Declaration-9032531",
+      "document_url": "https://manuals.plus/m/fcbba55f34b76e45d57847128f5b1bff1ca6bffc0dca03cc5b4fdcabe0f1be5d.pdf",
+      "limitations": "Declaration dated 2026-01-26 covers named models and filing sample; does not prove all later PCB/flash lots identical or packages interchangeable.",
+      "local_pdf": null,
+      "extracted_text": null,
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "downloads",
+      "authority": "manufacturer_download_index",
+      "url": "https://www.m-vave.com/download",
+      "limitations": "Dynamic index; V016 for Pro and Elite was listed on review date. Package bytes and release-note file not independently retained.",
+      "local_pdf": null,
+      "extracted_text": null,
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "open-readme",
+      "authority": "manufacturer_development_repository",
+      "url": "https://github.com/m-vave/smk37_open/blob/main/README.md",
+      "limitations": "OPEN V01, not stock V016; moving main branch; no local build or flash test.",
+      "local_pdf": null,
+      "extracted_text": null,
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "open-forum",
+      "authority": "manufacturer_release_announcement",
+      "url": "https://forum.m-vave.com/topic/34",
+      "limitations": "OPEN V01 behavior only; announcement dated 2026-10-24.",
+      "local_pdf": null,
+      "extracted_text": null,
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "workbench",
+      "authority": "manufacturer_update_portal",
+      "url": "https://open.m-vave.com/smk37-workbench",
+      "limitations": "Separate Pro/Elite workbenches; no update performed.",
+      "local_pdf": null,
+      "extracted_text": null,
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "port-kit",
+      "authority": "community_reverse_engineering_and_hardware_report",
+      "url": "https://github.com/genkigenki/fm1-to-smk37/blob/main/README.md",
+      "limitations": "Reverse-engineered map and backup on reported unit; not factory specification or universal recovery guarantee.",
+      "local_pdf": null,
+      "extracted_text": null,
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "port-build",
+      "authority": "community_source_and_build_report",
+      "url": "https://github.com/genkigenki/fm1-to-smk37/blob/main/docs/03-porting-steps.md",
+      "limitations": "Application-slot and RAM partition limits specific to the reported port/linker, not total physical SRAM.",
+      "local_pdf": null,
+      "extracted_text": null,
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "skiff",
+      "authority": "community_source_and_build_report",
+      "url": "https://github.com/illuminus5/skiff/blob/main/SMK37.md",
+      "limitations": "Example Pro development build; RAM partitions and app size are not stock specifications.",
+      "local_pdf": null,
+      "extracted_text": null,
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "recovery-wiki",
+      "authority": "community_documented_reverse_engineering",
+      "url": "https://github.com/fm1-dev/wiki/blob/master/docs/Recovery.md",
+      "limitations": "Conflicting reports for stock entry to MaskROM; includes observed destructive behavior and third-party recovery; no local test.",
+      "local_pdf": null,
+      "extracted_text": null,
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "jellybean",
+      "authority": "community_firmware_source",
+      "url": "https://github.com/edco/jellybean-37",
+      "limitations": "Experimental Pro target; RAM loader requires compatible unit and mode, not a stock feature.",
+      "local_pdf": null,
+      "extracted_text": null,
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "mboot",
+      "authority": "community_bootloader_source",
+      "url": "https://github.com/jvitkauskas/m-bootloader",
+      "limitations": "Replaces factory bootloader, increases risk; not required or approved here.",
+      "local_pdf": null,
+      "extracted_text": null,
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "mboot-test",
+      "authority": "community_test_report",
+      "url": "https://github.com/jvitkauskas/m-bootloader/blob/main/rust/PORT.md",
+      "limitations": "Reported tests on specific hardware, not universal; stock SMK update not tested in report.",
+      "local_pdf": null,
+      "extracted_text": null,
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "fm1-ram",
+      "authority": "community_firmware_development_report",
+      "url": "https://github.com/cmlarsen/fm1-rocket-os/blob/main/docs/fm1-firmware-playbook.md",
+      "limitations": "Approximate SRAM in FM-1, not measured on SMK; inference only.",
+      "local_pdf": null,
+      "extracted_text": null,
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "v016-report",
+      "authority": "community_user_report",
+      "url": "https://www.elektronauts.com/t/m-vave-smk-37-pro-affordable-dx7-emulator/234750?page=3",
+      "limitations": "User reproduces release-note details; primary release note not downloaded. Treat USB REC and Local Control change details as corroboration pending primary file.",
+      "local_pdf": null,
+      "extracted_text": null,
+      "reviewed": "2026-12-27"
+    }
+  ],
+  "capabilities": {
+    "identity": {
+      "source_refs": [
+        {
+          "source_id": "fcc-models",
+          "source_section": "Model Difference Declaration"
+        },
+        {
+          "source_id": "open-readme",
+          "source_section": "Updates and recovery"
+        }
+      ],
+      "status": "documented",
+      "note": "Sinco declares functional and electrical equivalence for named variants in the 2026 filing. Official firmware builds must still match the physical model. SMK-37 without suffix is not a verified separate SKU."
+    },
+    "audio": {
+      "source_refs": [
+        {
+          "source_id": "pro-manual",
+          "source_section": "Function Overview / Introduction"
+        },
+        {
+          "source_id": "pro-manual",
+          "source_section": "Audio Playback and Recording / Type of Connection"
+        },
+        {
+          "source_id": "pro-manual",
+          "source_section": "PARA and FX"
+        },
+        {
+          "source_id": "v016-report",
+          "source_section": "August 30, 2026 user report"
+        }
+      ],
+      "status": "documented",
+      "generates_audio": true,
+      "sound_engine": "DX7-style FM, 32 algorithms, mono/poly, filter, distortion, delay and reverb (stock)",
+      "audio_outputs": [
+        {
+          "name": "Audio output",
+          "connector": "3.5 mm audio jack",
+          "direction": "out",
+          "protocol": "analog audio",
+          "purpose": "headphones or compatible mixer/interface input"
+        }
+      ],
+      "usb_audio": {
+        "connector": "USB-C",
+        "direction": "in_out",
+        "protocol": "USB audio",
+        "host_required": true,
+        "status": "documented",
+        "note": "Manual describes host playback and recording; V016 USB REC change is reported by community. Test capture/playback direction, routing, rate and channels on Ubuntu."
+      },
+      "bluetooth_audio": {
+        "direction": "in",
+        "connector": "Bluetooth",
+        "protocol": "Bluetooth audio playback",
+        "host_required": true,
+        "status": "documented",
+        "note": "Separate pairing from BLE MIDI; not a verified low-latency monitoring path."
+      }
+    },
+    "midi": {
+      "source_refs": [
+        {
+          "source_id": "pro-manual",
+          "source_section": "Back of Device"
+        },
+        {
+          "source_id": "pro-manual",
+          "source_section": "MIDI Connection Method / MIDI OUT Connection"
+        },
+        {
+          "source_id": "pro-manual",
+          "source_section": "Globe Menu"
+        },
+        {
+          "source_id": "open-forum",
+          "source_section": "MIDI and Bluetooth (OPEN V01)"
+        }
+      ],
+      "status": "documented",
+      "ports": [
+        {
+          "name": "USB MIDI",
+          "connector": "USB-C",
+          "direction": "in_out",
+          "protocol": "USB MIDI",
+          "host_required": true
+        },
+        {
+          "name": "BLE MIDI",
+          "connector": "Bluetooth",
+          "direction": "in_out",
+          "protocol": "BLE MIDI",
+          "host_required": true
+        },
+        {
+          "name": "MIDI OUT",
+          "connector": "3.5 mm MIDI jack",
+          "direction": "out",
+          "protocol": "MIDI",
+          "host_required": false,
+          "adapter_wiring": "unknown; verify before use"
+        }
+      ],
+      "documented_behavior": [
+        "Class-compliant USB MIDI documented in manual.",
+        "No physical MIDI IN documented; official OPEN announcement explicitly identifies no DIN MIDI IN.",
+        "Stock keys and pads have independent channels 1–16; banks and assignments editable in MidiSuite.",
+        "Do not infer MIDI 2.0, MPE, specific CC defaults or transport/clock behavior from connector alone."
+      ]
+    },
+    "performance_and_control": {
+      "source_refs": [
+        {
+          "source_id": "pro-manual",
+          "source_section": "Function Overview / Introduction"
+        },
+        {
+          "source_id": "pro-manual",
+          "source_section": "Panel Overview"
+        },
+        {
+          "source_id": "pro-manual",
+          "source_section": "Globe Menu"
+        },
+        {
+          "source_id": "pro-manual",
+          "source_section": "Patch / Sequencer"
+        },
+        {
+          "source_id": "pro-product",
+          "source_section": "Technical Details"
+        }
+      ],
+      "status": "documented",
+      "keyboard": {
+        "keys": 37,
+        "velocity_sensitive": true,
+        "key_aftertouch": "unknown"
+      },
+      "pads": {
+        "physical": 16,
+        "banks_total": 32,
+        "velocity_sensitive": true,
+        "aftertouch": true
+      },
+      "encoders": {
+        "physical": 8,
+        "banks_total": 16
+      },
+      "faders": {
+        "physical": 4,
+        "banks_total": 8
+      },
+      "display_inches": 1.54,
+      "wheels": [
+        "pitch bend",
+        "modulation"
+      ],
+      "pedal": {
+        "name": "Sustain / expression",
+        "connector": "6.35 mm",
+        "direction": "in",
+        "protocol": "pedal control; configurable",
+        "polarity_and_wiring": "unknown"
+      },
+      "controller_preset_slots": 8,
+      "stock_pattern_slots": 8,
+      "stock_sequence_steps_max": 64,
+      "clocked_features": [
+        "arpeggiator",
+        "note repeat",
+        "sequencer",
+        "scale and chord functions"
+      ]
+    },
+    "usb": {
+      "source_refs": [
+        {
+          "source_id": "pro-manual",
+          "source_section": "USB Connection"
+        },
+        {
+          "source_id": "pro-manual",
+          "source_section": "MIDI Connection Method"
+        }
+      ],
+      "status": "documented",
+      "connector": "USB-C",
+      "role": "USB peripheral; external host needed",
+      "functions": [
+        "MIDI",
+        "audio",
+        "charging/power"
+      ],
+      "usb_mass_storage_host": {
+        "status": "unknown",
+        "supported": null,
+        "note": "No vendor documentation for reading a pendrive, firmware selection from external disk, or native USB host."
+      }
+    },
+    "power": {
+      "source_refs": [
+        {
+          "source_id": "pro-manual",
+          "source_section": "Technology Parameters / Specifications"
+        },
+        {
+          "source_id": "pro-manual",
+          "source_section": "USB Connection"
+        },
+        {
+          "source_id": "pro-product",
+          "source_section": "Technical Details"
+        }
+      ],
+      "status": "documented",
+      "battery_capacity_mah": 2000,
+      "battery_nominal_voltage_v": 3.7,
+      "claimed_runtime_hours": 10,
+      "usb_bus_power": true,
+      "dimensions_mm": [
+        458,
+        181,
+        50
+      ],
+      "weight_kg": 1.1
+    },
+    "memory_and_storage": {
+      "source_refs": [
+        {
+          "source_id": "port-kit",
+          "source_section": "Safety first"
+        },
+        {
+          "source_id": "port-build",
+          "source_section": "Build"
+        },
+        {
+          "source_id": "skiff",
+          "source_section": "Build sizes"
+        },
+        {
+          "source_id": "fm1-ram",
+          "source_section": "Platform facts (FM-1 only)"
+        },
+        {
+          "source_id": "open-readme",
+          "source_section": "V01 features / sound management"
+        }
+      ],
+      "status": "provisional_community",
+      "soc_family": "JieLi AC791N / WL82 (community identification)",
+      "flash_bytes_reported": 1048576,
+      "flash_technology_reported": "SPI NOR",
+      "application_slot_bytes_reported": 619520,
+      "physical_sram_bytes_confirmed": null,
+      "physical_sram_estimate_bytes": 524288,
+      "physical_sram_estimate_status": "hypothesis_only: approximate FM-1 figure; not an SMK-37 measurement",
+      "example_port_ram_partitions_bytes": {
+        "static_data_bss_limit": 98304,
+        "pool_limit": 356352
+      },
+      "note": "Do not add linker budgets to infer total physical RAM; usable SRAM depends on firmware, stack, cache, buffers, reserved regions. No confirmed chip suffix, JEDEC ID, external RAM or SD/USB-storage support on specific physical unit.",
+      "open_project_slots": 16,
+      "open_sample_slots": 8,
+      "open_sample_storage_seconds_approx": 19.55
+    },
+    "firmware": {
+      "source_refs": [
+        {
+          "source_id": "downloads",
+          "source_section": "PC Firmware: SMK-37 PRO / SMK-37Elite"
+        },
+        {
+          "source_id": "open-readme",
+          "source_section": "V01 features / Updates and recovery / Build / License"
+        },
+        {
+          "source_id": "open-forum",
+          "source_section": "Workbench, updates and recovery"
+        },
+        {
+          "source_id": "jellybean",
+          "source_section": "RAM Loader"
+        },
+        {
+          "source_id": "mboot",
+          "source_section": "Features"
+        }
+      ],
+      "stock": {
+        "version": "V016",
+        "release_date": "2026-08-12",
+        "status": "documented_on_download_index",
+        "update_tool": "M-UPGRADE",
+        "package_model": "SMK-37 Pro"
+      },
+      "official_alternative": {
+        "name": "SMK37 OPEN",
+        "version": "V01",
+        "status": "documented",
+        "tracks": 8,
+        "engines": [
+          "DX7 FM",
+          "303",
+          "808",
+          "PSG",
+          "plucked string",
+          "sampler"
+        ],
+        "project_slots": 16,
+        "sequence_steps": [
+          16,
+          64
+        ],
+        "dx7_library_presets": 128,
+        "workbench": "https://open.m-vave.com/smk37-workbench",
+        "model_specific": true,
+        "license_note": "APP/web GPLv3 with SDK linking exception subject to file notices; SDK and stock recovery binaries separate terms."
+      },
+      "community_alternatives": {
+        "status": "experimental_not_locally_tested",
+        "examples": [
+          "FM-1 port kit",
+          "Skiff",
+          "Jellybean-37 (Pro RAM experiment)",
+          "m-bootloader (bootloader replacement)"
+        ],
+        "note": "Do not assume portability between hardware variants or stock-compatible features; verify exact package, model and recovery."
+      }
+    }
+  },
+  "connection_rules": [
+    {
+      "id": "mvave-smk37-pro-midi-audio-separate",
+      "rule": "MIDI carries control only; route internal FM audio via the analog output or a tested USB-audio endpoint.",
+      "source_refs": [
+        {
+          "source_id": "pro-manual",
+          "source_section": "Audio Playback and Recording"
+        },
+        {
+          "source_id": "pro-manual",
+          "source_section": "MIDI OUT Connection"
+        }
+      ]
+    },
+    {
+      "id": "mvave-smk37-pro-usb-host",
+      "rule": "Connect to a computer/mobile or proven USB-MIDI host; never assume a passive hub or USB cable between two device ports supplies a host.",
+      "source_refs": [
+        {
+          "source_id": "pro-manual",
+          "source_section": "USB Connection"
+        },
+        {
+          "source_id": "pro-manual",
+          "source_section": "MIDI Connection Method"
+        }
+      ]
+    },
+    {
+      "id": "mvave-smk37-pro-midi-out",
+      "rule": "Connect physical MIDI OUT to a target MIDI IN via a verified 3.5 mm-to-MIDI adapter; do not assume Type A or B or connect it to audio.",
+      "source_refs": [
+        {
+          "source_id": "pro-manual",
+          "source_section": "Back of Device"
+        },
+        {
+          "source_id": "pro-manual",
+          "source_section": "MIDI OUT Connection"
+        }
+      ]
+    },
+    {
+      "id": "mvave-smk37-pro-firmware-model",
+      "rule": "Use the physical model label plus firmware inventory to select the matching Pro or Elite package; loader name alone is insufficient. Back up first.",
+      "source_refs": [
+        {
+          "source_id": "open-readme",
+          "source_section": "Updates and recovery"
+        },
+        {
+          "source_id": "fcc-models",
+          "source_section": "Model Difference Declaration"
+        }
+      ]
+    },
+    {
+      "id": "mvave-smk37-pro-recovery",
+      "rule": "Before experimental firmware, preserve unit-specific full flash and logical exports, confirm recovery, and keep power stable. Do not erase USRFLASH or install a replacement bootloader as a routine step.",
+      "source_refs": [
+        {
+          "source_id": "port-kit",
+          "source_section": "Safety first"
+        },
+        {
+          "source_id": "recovery-wiki",
+          "source_section": "The SMK-37"
+        },
+        {
+          "source_id": "open-readme",
+          "source_section": "Updates and recovery"
+        }
+      ]
+    },
+    {
+      "id": "mvave-smk37-pro-ble-separate",
+      "rule": "BLE MIDI and Bluetooth audio are different transports; route and test independently.",
+      "source_refs": [
+        {
+          "source_id": "pro-manual",
+          "source_section": "Audio Playback and Recording"
+        },
+        {
+          "source_id": "pro-manual",
+          "source_section": "MIDI Connection Method"
+        },
+        {
+          "source_id": "open-forum",
+          "source_section": "MIDI and Bluetooth"
+        }
+      ]
+    }
+  ],
+  "roles": [
+    "USB or BLE MIDI keyboard and pad controller",
+    "direct hardware MIDI controller through verified 3.5 mm MIDI OUT adapter",
+    "standalone FM sound source with separate audio monitoring",
+    "host audio playback/recording after endpoint validation"
+  ],
+  "unknowns": [
+    "Physical label, serial and PCB revision not independently observed.",
+    "Exact SoC marking, flash JEDEC ID, SRAM size and external-memory population on specific physical unit.",
+    "TRS MIDI Type A/B wiring, pedal polarity and supported expression resistance.",
+    "Ubuntu ALSA/PipeWire endpoints, USB recording/playback channels/rate, BLE stability and latency.",
+    "Exact stock MIDI implementation, clock, SysEx, internal sound patch limits and polyphony beyond manual statements.",
+    "Presets, calibration and stock/custom restore have not been tested locally. Bootloader/MaskROM access and flash readback depend on unit and firmware.",
+    "USB host/pendrive, SD storage, dual boot and safe hot switching not established.",
+    "Retain authorized original PDFs, SHA-256 manifest and extracted text; current source entries are web-only."
+  ]
+}

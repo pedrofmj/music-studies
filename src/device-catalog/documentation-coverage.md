@@ -1,6 +1,6 @@
 # Documentation Coverage
 
-Reviewed: 2026-08-01.
+Reviewed: 2026-08-01; SMK-37 entries reviewed 2026-12-27.
 
 This matrix makes the study system's evidence boundary explicit. A documented
 fact has a source named in the applicable manual manifest or capability record.
@@ -18,6 +18,8 @@ a live or safety-critical route.
 | [M-VAVE SMC-PAD](../midi-controllers/mvave-smc-pad/README.md) | Retained vendor manual | USB, BLE, direct MIDI, mappings, and backups | Record adapter wiring and actual pad assignments |
 | [M-VAVE SMC-PAD Pocket](../midi-controllers/mvave-smc-pad-pocket/README.md) | Retained vendor manual | USB, BLE, wireless hardware route, mappings, and backups | Record wireless adapter, destination, and endpoint results |
 | [M-VAVE FM-1](../midi-controllers/mvave-fm-1/README.md) | Retained vendor manual | audio, USB/BLE MIDI, MIDI-IN, learning, mappings, and backups | Record audio level, MIDI endpoint, and patch state |
+| [M-VAVE SMK-37 Pro](../midi-controllers/mvave-smk37-pro/README.md) | Online model manual, manufacturer product/docs, FCC declaration; internal memory community-reported | Initial catalog, firmware/recovery and pending mapping logs; red Pro owner-reported | Retain authorized source PDFs; verify physical label and revision, USB/BLE/audio, MIDI adapter, calibration, verified backups |
+| [M-VAVE SMK-37 Elite](../midi-controllers/mvave-smk37-elite/README.md) | Online model manual, manufacturer product/docs, FCC declaration; internal memory community-reported | Comparative catalog only; no Elite ownership or hardware test established | Same evidence requirements as Pro if an Elite is acquired |
 | [TEYUN A8](../audio-interfaces/teyun-a8/README.md) | Third-party A8 and A4/A6/A8 series sources only; no manufacturer manual found | provisional capability record, safe signal flow, and integration recipes | Photograph labels, retain printed material, and test every connector before treating a port or USB behavior as documented |
 | [F998](../audio-interfaces/f998/README.md) | FCC filing, retained bundle manual, and explicitly limited third-party cross-check | provisional capability record, routing, safety, and streaming recipes | Record the retail revision and physical port labels before relying on an unverified route |
 
