@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "catalog_date": "2026-07-27",
+  "catalog_date": "2026-12-27",
   "purpose": "Machine-searchable device capabilities and evidence-backed connection planning.",
   "devices": [
     {
@@ -85,6 +85,26 @@
       "generates_audio": true,
       "root": "../midi-controllers/mvave-fm-1",
       "capabilities_file": "../midi-controllers/mvave-fm-1/reference/capabilities.json"
+    },
+    {
+      "id": "mvave-smk37-pro",
+      "manufacturer": "M-VAVE",
+      "model": "SMK-37 Pro",
+      "category": "37-key MIDI keyboard and FM synthesizer",
+      "generates_audio": true,
+      "root": "../midi-controllers/mvave-smk37-pro",
+      "capabilities_file": "../midi-controllers/mvave-smk37-pro/reference/capabilities.json",
+      "source_status": "manufacturer_documented_web_only; internal_memory_provisional; physical_unit_unverified"
+    },
+    {
+      "id": "mvave-smk37-elite",
+      "manufacturer": "M-VAVE",
+      "model": "SMK-37 Elite",
+      "category": "37-key MIDI keyboard and FM synthesizer",
+      "generates_audio": true,
+      "root": "../midi-controllers/mvave-smk37-elite",
+      "capabilities_file": "../midi-controllers/mvave-smk37-elite/reference/capabilities.json",
+      "source_status": "manufacturer_documented_web_only; internal_memory_provisional; physical_unit_unverified"
     }
   ]
 }
